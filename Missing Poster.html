@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Demisioner</title>
+  <meta name="description" content="Happy Demisioner">
+  <meta name="theme-color" content="#0d1737">
+  <meta property="og:title" content="Happy Demisioner">
+  <meta property="og:description" content="Happy Demisioner">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800;900&family=Lobster+Two:ital,wght@1,700&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>:root {
+  --yellow: #ffeb00;
+  --red: #ff1a1a;
+  --ink: #0a0a0a;
+  --green: #3ee63e;
+  --cream: #fdfbea;
+  --f-display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --f-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-type: "Special Elite", "Courier New", monospace;
+  --f-script: "Lobster Two", "Lobster", "Brush Script MT", cursive;
+  --w: min(92vw, 480px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: var(--f-ui);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  /* papan kayu */
+  background:
+    repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 21px, rgba(0,0,0,.2) 21px 23px),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 11px, rgba(0,0,0,0) 11px 22px),
+    linear-gradient(180deg, #6f4d31, #5a3d27);
+}
+body.locked { overflow: hidden; height: 100svh; }
+button { font: inherit; cursor: pointer; }
+
+/* garis progress merah */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--red); z-index: 120; }
+
+/* ====================== INTRO ====================== */
+.intro {
+  position: fixed; inset: 0; z-index: 100; overflow-x: hidden; overflow-y: auto;
+  background: linear-gradient(180deg, #0d1737 0%, #16204a 45%, #2a303f 100%);
+}
+/* kolom ala HP di tengah; di laptop tidak melebar, di layar pendek bisa di-scroll */
+.intro-stage { position: relative; width: min(100vw, 480px); height: 100vh; height: 100svh; min-height: 620px; margin: 0 auto; overflow: hidden; }
+.intro.gone { opacity: 0; pointer-events: none; transition: opacity .7s ease; }
+
+.glow {
+  position: absolute; left: 50%; top: 25%; width: 150vmax; height: 150vmax;
+  transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(circle, rgba(255,226,140,.34) 0, rgba(255,226,140,.12) 9%, rgba(255,226,140,0) 22%);
+  animation: flicker 5s infinite;
+}
+@keyframes flicker { 0%,100%{opacity:1} 46%{opacity:.92} 48%{opacity:.78} 50%{opacity:1} 80%{opacity:.95} }
+
+.cable { position: absolute; left: 50%; top: 0; width: 2.4%; height: 24%; transform: translateX(-50%); background: #3c4668; }
+.lamp {
+  position: absolute; left: 50%; top: 23.6%; width: 9.6%; aspect-ratio: 2 / 1;
+  transform: translateX(-50%); background: #ffe08a;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 6px 30px 8px rgba(255,224,138,.55);
+}
+.pole {
+  position: absolute; left: 50%; top: 29.5%; bottom: 0; width: 11.6%; transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0) 78%, rgba(0,0,0,.32) 78%),
+    repeating-linear-gradient(180deg, rgba(255,255,255,.07) 0 6px, rgba(0,0,0,.12) 6px 8px),
+    #6b4a30;
+}
+
+.paper {
+  container-type: inline-size;
+  position: absolute; left: 48%; top: 40%; width: 33.5%; aspect-ratio: .87 / 1;
+  transform: translateX(-50%) rotate(3deg);
+  background: var(--yellow);
+  box-shadow: 0 6px 24px rgba(0,0,0,.5);
+  transition: transform .85s cubic-bezier(.5,0,.2,1), opacity .5s ease .3s;
+}
+.paper-in { padding: 6cqw 7cqw; }
+.paper-title { font-family: var(--f-display); color: var(--red); font-size: 14.5cqw; line-height: .95; letter-spacing: -.01em; margin-bottom: 7cqw; }
+.paper i { display: block; height: 4.4cqw; border-radius: 99px; background: #d6c400; margin-bottom: 3.6cqw; }
+.paper i:nth-of-type(1) { width: 100%; }
+.paper i:nth-of-type(2) { width: 62%; }
+.paper i:nth-of-type(3) { width: 90%; }
+
+.intro-text {
+  position: absolute; left: 0; right: 0; bottom: calc(17% + env(safe-area-inset-bottom, 0px));
+  margin: 0 auto; max-width: 82%; text-align: center; color: #fff;
+  font-weight: 800; font-size: clamp(16px, 4.8vw, 21px); line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,.6);
+  transition: opacity .35s ease;
+}
+.btn-yellow {
+  position: absolute; left: 50%; bottom: calc(5.5% + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  min-width: 48%; padding: 14px 9%; white-space: nowrap;
+  background: var(--yellow); color: var(--ink);
+  border: 3px solid #000; box-shadow: 6px 6px 0 #000;
+  font-weight: 900; font-size: clamp(16px, 4.4vw, 20px);
+  transition: opacity .35s ease, transform .1s;
+}
+.btn-yellow:active { transform: translateX(-50%) translate(3px, 3px); box-shadow: 3px 3px 0 #000; }
+
+.intro.grabbing .intro-text, .intro.grabbing .btn-yellow { opacity: 0; pointer-events: none; }
+.intro.grabbing .paper { transform: translate(-50%, -22%) rotate(0deg) scale(4.4); opacity: 0; }
+
+/* ====================== APP ====================== */
+.app { opacity: 0; padding: calc(28px + env(safe-area-inset-top, 0px)) 0 120px; }
+.app.show { opacity: 1; transition: opacity .5s ease; }
+.app.show .poster { animation: drop .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes drop {
+  from { opacity: 0; transform: translateY(26px) scale(1.14) rotate(-3.5deg); }
+  to   { opacity: 1; transform: rotate(-1.2deg); }
+}
+.stage { width: var(--w); margin: 0 auto; }
+
+/* ====================== POSTER ====================== */
+.poster {
+  container-type: inline-size;
+  position: relative; width: 100%;
+  transform: rotate(-1.2deg);
+  background:
+    repeating-radial-gradient(circle at 18% 12%, rgba(255,255,255,.08) 0 2px, rgba(255,255,255,0) 2px 5px),
+    radial-gradient(circle at 18% 12%, #fff9a8 0, rgba(255,249,168,0) 52%),
+    var(--yellow);
+  box-shadow: 0 10px 26px rgba(0,0,0,.5);
+}
+.tape {
+  position: absolute; top: -2.4cqw; width: 14cqw; height: 5cqw; z-index: 3;
+  background: rgba(205,205,205,.78); box-shadow: 0 .3cqw 1cqw rgba(0,0,0,.25);
+}
+.tape-l { left: 0; transform: rotate(-9deg); }
+.tape-r { right: 0; transform: rotate(8deg); }
+
+.poster-main { position: relative; height: 113cqw; }
+.poster-main > * { position: absolute; margin: 0; }
+
+.case { top: 4cqw; left: 3.5cqw; background: var(--red); color: #fff; font-weight: 800; font-size: 2.9cqw; padding: .9cqw 2.2cqw; letter-spacing: .02em; }
+.please { top: 4.6cqw; right: 4cqw; font-weight: 800; font-size: 2.9cqw; letter-spacing: .07em; }
+
+.t-missing {
+  top: 10.5cqw; left: 3.5cqw; font-family: var(--f-display); font-weight: 400;
+  font-size: 17cqw; line-height: 1; letter-spacing: -.015em; color: var(--red);
+  -webkit-text-stroke: .7cqw #8a0000; paint-order: stroke fill;
+  text-shadow: .7cqw .7cqw 0 rgba(0,0,0,.9);
+  transform: scaleY(1.12); transform-origin: left top; white-space: nowrap;
+}
+.t-person {
+  top: 29cqw; left: 4.5cqw; font-family: var(--f-display); font-weight: 400;
+  font-size: 11cqw; line-height: 1; letter-spacing: .09em; color: var(--ink);
+  transform: scaleY(1.14); transform-origin: left top; white-space: nowrap;
+}
+
+.photo-card {
+  top: 41cqw; left: 4cqw; width: 52cqw; height: 64cqw;
+  border: 1.3cqw solid #0a0a0a; border-radius: 3cqw; overflow: hidden;
+  transform: rotate(-2.6deg); background: #d9d1a0;
+  box-shadow: .8cqw 1cqw 0 rgba(0,0,0,.25);
+}
+.photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.heart-badge {
+  top: 37cqw; left: 41cqw; width: 14.5cqw; height: 14.5cqw; border-radius: 50%;
+  display: grid; place-items: center; font-size: 8.6cqw; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #c8ffc8, #5fe65f);
+  border: 1cqw dashed #0a0a0a; z-index: 2;
+}
+.help {
+  top: 89.5cqw; left: 3.5cqw; z-index: 2; transform: rotate(-4deg);
+  background: #fff; border: .6cqw solid #0a0a0a; padding: 1cqw 2.2cqw;
+  font-weight: 900; font-size: 3.4cqw; letter-spacing: .02em; white-space: nowrap;
+}
+.name-oval {
+  top: 97cqw; left: 3.5cqw; width: 58cqw; height: 15.5cqw; z-index: 2;
+  transform: rotate(-4.5deg); border-radius: 50%;
+  background: linear-gradient(180deg, #62f362 0%, #1fc21f 100%);
+  border: 1cqw solid #0a0a0a; display: grid; place-items: center;
+}
+.name-oval span {
+  font-family: var(--f-script); font-style: italic; font-weight: 700; font-size: 9.4cqw; line-height: 1;
+  color: #fff; -webkit-text-stroke: .55cqw #0a0a0a; paint-order: stroke fill; text-shadow: .5cqw .5cqw 0 rgba(0,0,0,.35);
+}
+
+.info { top: 40.5cqw; left: 59cqw; right: 3cqw; }
+.info > div { margin-bottom: 4.4cqw; }
+.info dt { font-weight: 900; font-size: 3cqw; letter-spacing: .13em; margin: 0; }
+.info dd { margin: .5cqw 0 0; color: var(--red); font-weight: 800; font-size: 4.7cqw; line-height: 1.1; }
+
+.bar {
+  position: relative; z-index: 1; height: 12cqw; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5cqw 0 8cqw; color: #fff; font-weight: 800; font-size: 4.8cqw;
+  background: linear-gradient(180deg, #62b4ff 0%, #2a69d6 60%, #1b4fb8 100%);
+  border-top: 1cqw solid #0a0a0a; border-bottom: .4cqw dashed rgba(0,0,0,.45);
+}
+.bar .hearts { font-size: 4.6cqw; letter-spacing: .5cqw; }
+
+.tabs { display: grid; grid-template-columns: repeat(5, 1fr); height: 31cqw; padding: 0 3cqw 0 1cqw; }
+.tab {
+  appearance: none; border: 0; padding: 0; margin: 0; height: 100%;
+  background: transparent; color: var(--ink);
+  border-left: .35cqw dashed rgba(0,0,0,.4);
+  display: grid; place-items: center;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  transform-origin: 50% 0;
+  transition: transform .2s ease, background .15s;
+}
+.tab:first-child { border-left-color: transparent; }
+.tab span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--f-type); font-size: 3.4cqw; white-space: nowrap; }
+.tab.pressed { background: #b9e04a; transition: none; }
+.tab:focus-visible { outline: .6cqw solid #1b4fb8; outline-offset: -.6cqw; }
+.tab.flying {
+  display: grid; z-index: 200; pointer-events: none; background: var(--yellow);
+  border: .35cqw dashed rgba(0,0,0,.4); box-shadow: 0 .8cqw 2cqw rgba(0,0,0,.3);
+  container-type: normal; font-size: 0; transform-origin: 50% 0;
+}
+.tab.flying span { font-size: 15px; }
+
+/* ====================== HINT + CLUES ====================== */
+.hint {
+  margin: 26px 0 18px; text-align: center; color: #f6ebcb; font-weight: 800; font-size: 15px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.5); max-height: 60px; overflow: hidden;
+  transition: opacity .5s, max-height .6s, margin .6s;
+}
+.hint.done { opacity: 0; max-height: 0; margin: 0; }
+
+.clues { display: flex; flex-direction: column; gap: 12px; }
+.clue {
+  background: var(--cream); border-left: 14px solid var(--red);
+  padding: 12px 16px 14px; box-shadow: 0 4px 10px rgba(0,0,0,.35);
+  animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.clue-k { color: var(--red); font-weight: 800; font-size: 12.5px; margin-bottom: 4px; }
+.clue-t { font-family: var(--f-type); font-size: 17.5px; line-height: 1.28; color: #161616; }
+
+/* ====================== HEADINGS ====================== */
+.heading {
+  margin: 56px 0 22px; text-align: center; font-family: var(--f-display); font-weight: 400;
+  font-size: clamp(34px, 10.4vw, 52px); line-height: 1; letter-spacing: .005em; color: var(--yellow);
+  -webkit-text-stroke: 6px #000; paint-order: stroke fill; text-shadow: 4px 4px 0 #000;
+}
+
+/* ====================== GALERI ====================== */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.gal-col { display: flex; flex-direction: column; gap: 16px; }
+.gal-col:nth-child(2) { padding-top: 6px; }
+.polaroid {
+  margin: 0; background: #fff; padding: 8px 8px 0; transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 6px 14px rgba(0,0,0,.45);
+}
+.polaroid img { display: block; width: 100%; height: auto; background: #ddd; }
+.polaroid figcaption { font-family: var(--f-type); font-size: 12px; line-height: 1.2; color: #222; padding: 7px 2px 9px; }
+
+/* ====================== REWARD ====================== */
+.reward {
+  container-type: inline-size;
+  background: var(--yellow); transform: rotate(1.1deg);
+  box-shadow: 0 10px 26px rgba(0,0,0,.5);
+  background-image: radial-gradient(circle at 15% 10%, #fff9a8 0, rgba(255,249,168,0) 55%);
+}
+.reward-in { padding: 5cqw 5cqw 6cqw; }
+.reward-title {
+  text-align: center; font-family: var(--f-display); color: var(--red); font-size: 18cqw; line-height: 1;
+  -webkit-text-stroke: .7cqw #8a0000; paint-order: stroke fill; text-shadow: .7cqw .7cqw 0 rgba(0,0,0,.9);
+  transform: scaleY(1.1); margin-top: 1cqw;
+}
+.reward-sub { margin: 3.5cqw 2cqw 5cqw; text-align: center; font-weight: 800; font-size: 4.7cqw; line-height: 1.2; }
+.statement { background: #fff; border: .9cqw solid #0a0a0a; padding: 3.6cqw 4.2cqw 4.4cqw; }
+.statement-label { color: var(--red); font-weight: 800; font-size: 2.7cqw; letter-spacing: .09em; margin-bottom: 1.4cqw; }
+.statement-body { font-family: var(--f-type); font-size: 4.2cqw; line-height: 1.28; color: #111; }
+.btn-green {
+  width: 100%; margin-top: 5cqw; padding: 4.2cqw 2cqw;
+  display: flex; align-items: center; justify-content: center; gap: 2.4cqw;
+  background: var(--green); color: var(--ink); border: .9cqw solid #0a0a0a; box-shadow: 1.6cqw 1.6cqw 0 #0a0a0a;
+  font-weight: 900; font-size: 5.2cqw; transition: transform .1s, box-shadow .1s;
+}
+.btn-green:active { transform: translate(.8cqw, .8cqw); box-shadow: .8cqw .8cqw 0 #0a0a0a; }
+
+.credit {
+  position: fixed; right: 14px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5;
+  font-size: 11px; color: rgba(255,255,255,.55); pointer-events: none;
+}
+
+/* ====================== LAYAR TELEPON ====================== */
+.call {
+  position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: calc(18vh) 0 calc(9vh + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #14264a 0%, #0b172f 55%, #07101f 100%);
+  color: #fff; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+}
+.call.on { opacity: 1; visibility: visible; }
+.call-top { display: flex; flex-direction: column; align-items: center; }
+.avatar {
+  position: relative; width: 120px; height: 120px; border-radius: 50%;
+  display: grid; place-items: center; border: 4px solid #fff;
+  background: radial-gradient(circle at 35% 30%, #ffe84d, #f5b400);
+  font-weight: 900; font-size: 52px; color: #111;
+}
+.avatar::before, .avatar::after {
+  content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 3px solid rgba(255,255,255,.35);
+  animation: ring 2s ease-out infinite;
+}
+.avatar::after { animation-delay: 1s; }
+@keyframes ring { from { transform: scale(.82); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
+.call-name { margin-top: 34px; font-size: 32px; font-weight: 700; }
+.call-status { margin-top: 8px; font-size: 16px; color: #a9b6cc; }
+.hangup {
+  width: 68px; height: 68px; border-radius: 50%; border: 0; background: #e5484d;
+  display: grid; place-items: center; box-shadow: 0 6px 18px rgba(229,72,77,.4);
+}
+
+@media (min-width: 700px) { .heading { font-size: 52px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body class="locked">
+  <div class="progress" id="progress"></div>
+
+  <!-- ========== SCENE 1: INTRO (tiang + lampu) ========== -->
+  <section class="intro" id="intro">
+    <div class="glow"></div>
+    <div class="intro-stage">
+    <div class="cable"></div>
+    <div class="lamp"></div>
+    <div class="pole"></div>
+
+    <div class="paper" id="introPaper">
+      <div class="paper-in">
+      <div class="paper-title">TO OUR DEAREST<br>CNI</div>
+      <i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <p class="intro-text" id="introText"></p>
+    <button class="btn-yellow" id="openBtn" type="button"></button>
+    </div>
+  </section>
+
+  <!-- ========== SCENE 2: POSTER ========== -->
+  <main class="app" id="app" aria-hidden="true">
+    <div class="stage">
+
+      <article class="poster" id="poster">
+        <span class="tape tape-l"></span>
+        <span class="tape tape-r"></span>
+
+        <div class="poster-main">
+          <span class="case">CASE NO. <span id="caseNo"></span></span>
+          <span class="please">PLEASE READ</span>
+
+          <h1 class="t-missing">YEAY</h1>
+          <h2 class="t-person">DEMIS</h2>
+
+          <figure class="photo-card">
+            <img id="mainPhoto" alt="Foto orang hilang">
+          </figure>
+
+          <div class="help">TOLONG CARIIN</div>
+          <div class="name-oval"><span id="ovalName"></span></div>
+
+          <dl class="info">
+            <div><dt>NAMA</dt><dd id="infoName"></dd></div>
+            <div><dt>HILANG SEJAK</dt><dd id="infoSince"></dd></div>
+            <div><dt>DICARIIN SAMA</dt><dd id="infoBy"></dd></div>
+          </dl>
+        </div>
+
+        <div class="bar"><span>nemu? sobek nomornya</span><span class="hearts">❤️ ❤️ ❤️</span></div>
+        <div class="tabs" id="tabs"></div>
+      </article>
+
+      <p class="hint" id="hint">sobek kertasnya satu satu ↑</p>
+      <section class="clues" id="clues" aria-live="polite"></section>
+
+      <h3 class="heading">LAST SEEN</h3>
+      <section class="gallery" id="gallery"></section>
+
+      <h3 class="heading">THE REPORT</h3>
+      <article class="reward" id="reward">
+        <div class="reward-in">
+        <div class="reward-title">REWARD</div>
+        <p class="reward-sub" id="rewardSub"></p>
+        <div class="statement">
+          <div class="statement-label" id="statementLabel"></div>
+          <div class="statement-body" id="statementBody"></div>
+        </div>
+        <button class="btn-green" id="callBtn" type="button">
+          <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <span id="callLabel"></span>
+        </button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="credit" id="credit"></div>
+
+  <!-- ========== LAYAR TELEPON PALSU ========== -->
+  <div class="call" id="call" aria-hidden="true">
+    <div class="call-top">
+      <div class="avatar"><span id="callInitial"></span></div>
+      <div class="call-name" id="callName"></div>
+      <div class="call-status">calling...</div>
+    </div>
+    <button class="hangup" id="hangup" type="button" aria-label="Akhiri panggilan">
+      <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg>
+    </button>
+  </div>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#0d1737;color:#fff;font-family:sans-serif">Aktifkan JavaScript untuk membuka kertasnya.</p></noscript>
+
+  <script>/* ==========================================================
+   EDIT FILE INI SAJA untuk mengganti isi halaman.
+   Semua teks, foto, dan nomor telepon diatur di sini.
+   ========================================================== */
+window.POSTER_CONFIG = {
+  pageTitle: "Happy Demisioner",          // judul halaman (title tag)
+
+  // ---- Poster ----
+  caseNo: "0204",
+  missingName: "CNI",        // nama orang yang "hilang"
+  missingSince: "05.12.2026",
+  senderName: "kompat",            // nama pengirim (yang "nyariin")
+
+  // ---- Telepon ----
+  // Isi dengan format internasional tanpa spasi, contoh: "+6281234567890"
+  // Kalau dikosongkan, tombol hanya menampilkan layar "calling..." saja.
+  phone: "",
+
+  // ---- Foto utama poster (rasio terbaik 4:5) ----
+  mainPhoto: "dua.jpeg",
+
+  // ---- Layar pembuka ----
+  intro: {
+    caption: "pulang demis, ada kertas kuning nempel di tiang",
+    button: "ambil kertasnya"
+  },
+
+  // ---- 5 clue (muncul satu per satu tiap kertas disobek) ----
+  clues: [
+    "i've probably said (ada sedikit tambahann ya dari kita) more times than i can count. sorry, CNI wkwkw.",
+    "hi VD! setiap orangnya sekarang udah pada punya ciri khas (abang ikut bangga dek).",
+    "lang/zar, boleh dicek kembali yaa, ada sedikit tambahan.",
+    "SEMANGATTT OLLL!",
+    "aman yaa, kompat acc!"
+  ],
+
+  // ---- Galeri "LAST SEEN" (src boleh .jpg/.png/.webp di folder assets) ----
+  gallery: [
+    { src: "enam.jpeg", caption: "fotbar pertama kita eak" },
+    { src: "pulu.jpeg", caption: "potosyut lho ya cik" },
+    { src: "bilan.jpeg", caption: "QM satu kalo ga salah" },
+    { src: "satu.jpeg", caption: "inidiaa, lepas penat di Bogor" }
+  ],
+
+  // ---- Bagian "THE REPORT" ----
+  rewardText: "for our cenik: with love, kompat",
+  statement: [
+    "subject: CNI",
+    "status: successfully survived a whole period with kompat.",
+    "terima kasih udah selalu mau belajar, berproses, dan tumbuh bareng kompat selama satu periode ini. maaf kalau selama perjalanan ini arahan dari kami belum selalu sempurna, but we hope there are many good things we've learned together.",
+    "semangat terus untuk ke depannya, jangan lupa buat beristirahat juga yaa, guys. kompat will always be proud of you, uri CNI deul! <3"
+  ],
+  callButton: "telpon kompat sekarang", 
+
+  // ---- Teks kecil di pojok kanan bawah (kosongkan untuk menghilangkan) ----
+  credit: "made by Agent L"
+};
+</script>
+  <script>(() => {
+  "use strict";
+  const C = window.POSTER_CONFIG;
+  const $ = (id) => document.getElementById(id);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Isi teks dari config ---------- */
+  document.title = C.pageTitle || document.title;
+  $("introText").textContent = C.intro.caption;
+  $("openBtn").textContent = C.intro.button;
+  $("caseNo").textContent = C.caseNo;
+  $("ovalName").textContent = C.missingName;
+  $("infoName").textContent = C.missingName;
+  $("infoSince").textContent = C.missingSince;
+  $("infoBy").textContent = C.senderName;
+  $("rewardSub").textContent = C.rewardText;
+  $("statementLabel").textContent = "Official statement from " + C.senderName;
+  $("callLabel").textContent = C.callButton;
+  $("callName").textContent = C.senderName;
+  $("callInitial").textContent = (C.senderName || "?").trim().charAt(0).toUpperCase();
+  $("credit").textContent = C.credit || "";
+  $("credit").hidden = !C.credit;
+
+  const mainPhoto = $("mainPhoto");
+  mainPhoto.src = C.mainPhoto;
+
+  C.statement.forEach((line) => {
+    const d = document.createElement("div");
+    d.textContent = line;
+    $("statementBody").appendChild(d);
+  });
+
+  /* ---------- Galeri polaroid (2 kolom, selang-seling) ---------- */
+  const gallery = $("gallery");
+  const cols = [document.createElement("div"), document.createElement("div")];
+  cols.forEach((c) => { c.className = "gal-col"; gallery.appendChild(c); });
+  const tilts = [-3, 2.2, 2.6, -2.4, -1.6];
+  C.gallery.forEach((g, i) => {
+    const fig = document.createElement("figure");
+    fig.className = "polaroid";
+    fig.style.setProperty("--tilt", (tilts[i % tilts.length]) + "deg");
+    const img = document.createElement("img");
+    img.src = g.src;
+    img.alt = g.caption;
+    img.loading = "lazy";
+    const cap = document.createElement("figcaption");
+    cap.textContent = g.caption;
+    fig.append(img, cap);
+    cols[i % 2].appendChild(fig);
+  });
+
+  /* ---------- Intro -> poster ---------- */
+  const intro = $("intro"), app = $("app");
+  $("openBtn").addEventListener("click", () => {
+    intro.classList.add("grabbing");
+    document.body.classList.remove("locked");
+    app.setAttribute("aria-hidden", "false");
+    window.scrollTo(0, 0);
+    const t = reduceMotion ? 0 : 1;
+    setTimeout(() => app.classList.add("show"), 450 * t);
+    setTimeout(() => intro.classList.add("gone"), 650 * t);
+    setTimeout(() => intro.remove(), 1500 * t + 50);
+  }, { once: true });
+
+  /* ---------- Kertas sobek ---------- */
+  const TOTAL = 5;
+  const tabsEl = $("tabs"), cluesEl = $("clues"), hint = $("hint");
+  let torn = 0;
+
+  for (let i = 0; i < TOTAL; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab";
+    b.setAttribute("aria-label", "Sobek kertas " + (i + 1));
+    b.innerHTML = "<span>call " + escapeHtml(C.senderName) + " ♡</span>";
+    tabsEl.appendChild(b);
+    bindTear(b);
+  }
+
+  function bindTear(tab) {
+    let startY = 0, dy = 0, dragging = false;
+
+    tab.addEventListener("pointerdown", (e) => {
+      if (tab.dataset.torn) return;
+      dragging = true; startY = e.clientY; dy = 0;
+      tab.setPointerCapture(e.pointerId);
+      tab.classList.add("pressed");
+    });
+    tab.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      dy = Math.min(0, e.clientY - startY);          // hanya ke atas
+      tab.style.transform = "translateY(" + dy * 0.6 + "px) rotate(" + dy * 0.05 + "deg)";
+    });
+    const end = () => {
+      if (!dragging) return;
+      dragging = false;
+      tab.classList.remove("pressed");
+      const isTap = Math.abs(dy) < 6;
+      if (isTap || dy < -28) tear(tab, dy);
+      else tab.style.transform = "";
+    };
+    tab.addEventListener("pointerup", end);
+    tab.addEventListener("pointercancel", () => { dragging = false; tab.classList.remove("pressed"); tab.style.transform = ""; });
+
+    tab.addEventListener("keydown", (e) => {          // aksesibilitas keyboard
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tear(tab, 0); }
+    });
+  }
+
+  function tear(tab, dy) {
+    if (tab.dataset.torn) return;
+    tab.dataset.torn = "1";
+    const r = tab.getBoundingClientRect();
+
+    const fly = tab.cloneNode(true);
+    fly.classList.add("flying");
+    fly.removeAttribute("aria-label");
+    Object.assign(fly.style, {
+      position: "fixed", left: r.left + "px", top: r.top + "px",
+      width: r.width + "px", height: r.height + "px", margin: 0, transform: ""
+    });
+    document.body.appendChild(fly);
+    tab.style.visibility = "hidden";
+    tab.style.transform = "";
+
+    const rot = (Math.random() < 0.5 ? -1 : 1) * (28 + Math.random() * 40);
+    const drop = Math.min(window.innerHeight * 0.6, 520);
+    if (reduceMotion) { fly.remove(); }
+    else {
+      fly.animate([
+        { transform: "translateY(" + (dy * 0.6) + "px) rotate(0deg)", opacity: 1 },
+        { transform: "translateY(-18px) rotate(" + rot * 0.15 + "deg)", opacity: 1, offset: 0.18 },
+        { transform: "translateY(" + drop + "px) rotate(" + rot + "deg)", opacity: 0 }
+      ], { duration: 1150, easing: "cubic-bezier(.35,.05,.65,1)", fill: "forwards" })
+        .onfinish = () => fly.remove();
+    }
+    if (navigator.vibrate) navigator.vibrate(18);
+
+    revealClue(torn);
+    torn++;
+    if (torn === TOTAL) {
+      setTimeout(() => hint.classList.add("done"), 500);
+    }
+  }
+
+  function revealClue(i) {
+    const text = C.clues[i];
+    if (!text) return;
+    const card = document.createElement("div");
+    card.className = "clue";
+    const k = document.createElement("div");
+    k.className = "clue-k";
+    k.textContent = "clue #" + (i + 1);
+    const p = document.createElement("div");
+    p.className = "clue-t";
+    p.textContent = text;
+    card.append(k, p);
+    cluesEl.appendChild(card);
+  }
+
+  /* ---------- Telepon ---------- */
+  const call = $("call");
+  let callTimer = null;
+  $("callBtn").addEventListener("click", () => {
+    call.classList.add("on");
+    call.setAttribute("aria-hidden", "false");
+    clearTimeout(callTimer);
+    callTimer = setTimeout(() => {
+      if (C.phone) window.location.href = "tel:" + C.phone.replace(/[^\d+]/g, "");
+      callTimer = setTimeout(closeCall, 4500);
+    }, 1400);
+  });
+  function closeCall() {
+    clearTimeout(callTimer);
+    call.classList.remove("on");
+    call.setAttribute("aria-hidden", "true");
+  }
+  $("hangup").addEventListener("click", closeCall);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && call.classList.contains("on")) setTimeout(closeCall, 500);
+  });
+
+  /* ---------- Progress scroll (garis merah di atas) ---------- */
+  const bar = $("progress");
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = max > 0 ? Math.min(100, (window.scrollY / max) * 100) + "%" : "0";
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+})();
+</script>
+</body>
+</html>
